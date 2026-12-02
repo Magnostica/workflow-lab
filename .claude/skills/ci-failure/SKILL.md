@@ -16,5 +16,5 @@ The cause comes from the CI log on GitHub. A local run only confirms the fix.
 5. **Propose a fix**: the files and the change, as a diff, and the local command that reproduces the failure. Then wait.
 6. **On my OK to fix**: apply it, re-run the failing command locally until it passes, then `npm run typecheck && npm test`,
    and commit locally.
-7. **Stop before pushing.** Ask for my OK to `git push`. After the push, `gh pr checks <number> --watch` until `check` is green.
+7. **Push** the fix, then `gh pr checks <number> --watch` until `check` is green.
    Done when: the check is green, or it is red again (then go back to step 2).
