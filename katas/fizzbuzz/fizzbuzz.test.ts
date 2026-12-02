@@ -27,4 +27,15 @@ describe("fizzbuzz", () => {
     expect(fizzbuzz(0)).toEqual([]);
     expect(fizzbuzz(-3)).toEqual([]);
   });
+
+  it("throws a RangeError when n is not a whole number", () => {
+    expect(() => fizzbuzz(2.5)).toThrow(RangeError);
+    expect(() => fizzbuzz(NaN)).toThrow(RangeError);
+    expect(() => fizzbuzz(Infinity)).toThrow(RangeError);
+  });
+
+  it("only accepts a number", () => {
+    // @ts-expect-error a string is not a number
+    expect(() => fizzbuzz("5")).toThrow(RangeError);
+  });
 });
