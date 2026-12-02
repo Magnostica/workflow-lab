@@ -23,6 +23,12 @@ Before saying work is done: `npm run typecheck` and `npm test` both pass.
   (types: `kata`, `docs`, `chore`, `fix`), e.g. `kata/fizzbuzz`.
 - One kata (or one concern) per branch and PR.
 - Changes reach `main` only via pull request. **The user merges — never run `gh pr merge`.**
+- A PR is only ready when CI is green. CI (`.github/workflows/ci.yml`) runs
+  `npm ci`, typecheck and tests; the required check is named `check`.
+  - Wait for it: `gh pr checks <number> --watch`
+  - If it fails, read the CI log (don't guess from local runs):
+    `gh run view <run-id> --log-failed`
+  - Fix, push, and check again before calling the PR ready.
 - After the user says a PR is merged: verify it, `git switch main`,
   `git pull --ff-only`, `git branch -d <branch>` (never `-D`).
 
