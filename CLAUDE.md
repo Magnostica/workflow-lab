@@ -9,6 +9,7 @@ The owner is learning — explain new tools/concepts briefly when they come up.
   `<kata-name>.test.ts` and a `README.md` holding the task description.
 - Named exports only.
 - Katas never import from each other.
+- The user starts a new kata with `/new-kata <kata-name>`.
 
 ## Commands
 - `npm test`            — run all tests once
@@ -25,10 +26,7 @@ Before saying work is done: `npm run typecheck` and `npm test` both pass.
 - Changes reach `main` only via pull request. **The user merges — never run `gh pr merge`.**
 - A PR is only ready when CI is green. CI (`.github/workflows/ci.yml`) runs
   `npm ci`, typecheck and tests; the required check is named `check`.
-  - Wait for it: `gh pr checks <number> --watch`
-  - If it fails, read the CI log (don't guess from local runs):
-    `gh run view <run-id> --log-failed`
-  - Fix, push, and check again before calling the PR ready.
+  Wait for it with `gh pr checks <number> --watch`; when it's red, use the `ci-failure` skill.
 - After the user says a PR is merged: verify it, `git switch main`,
   `git pull --ff-only`, `git branch -d <branch>` (never `-D`).
 
