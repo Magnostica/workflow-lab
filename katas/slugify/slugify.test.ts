@@ -3,7 +3,7 @@ import { slugify } from "./slugify";
 
 describe("slugify", () => {
   it("lowercases and joins words with dashes", () => {
-    expect(slugify("Hello World")).toBe("hello_world");
+    expect(slugify("Hello World")).toBe("hello-world");
   });
 
   it("collapses punctuation and repeated spaces into one dash", () => {
