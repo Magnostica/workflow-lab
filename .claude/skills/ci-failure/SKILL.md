@@ -1,6 +1,6 @@
 ---
 name: ci-failure
-description: Diagnose a red CI check on a pull request from its GitHub log, then fix it and push. Use when `gh pr checks` shows a failing check, or the user says CI failed on a PR.
+description: Diagnose a red CI check on a pull request from its GitHub log, then propose a fix. Use when `gh pr checks` shows a failing check, or the user says CI failed on a PR.
 ---
 
 The cause comes from the CI log on GitHub. A local run only confirms the fix.
@@ -12,10 +12,9 @@ The cause comes from the CI log on GitHub. A local run only confirms the fix.
 3. **Read the log**: `gh run view <run-id> --log-failed`.
    Done when: you can name the failing step (`npm ci`, `npm run typecheck` or `npm test`, see
    `.github/workflows/ci.yml`) and quote the error lines that explain it.
-4. **Fix it**: the smallest change that removes the cause. Reproduce the failure with the local command first,
-   re-run it until it passes, then `npm run typecheck && npm test`, and commit locally (`fix: <cause>`).
-   If the cause lies outside the repo (runner outage, network, GitHub), skip to step 6 without a fix.
-5. **Push** the fix, then `gh pr checks <number> --watch`.
-   Done when: `check` is green, or it is red again (then go back to step 2; after two fixes that stay red, go to step 6).
-6. **Report**: the PR, the failing step, the quoted error lines, the cause in one or two sentences, and the fix as a diff
-   (or why there is none).
+4. **Report**: the PR and the check (`check`), the failing step, the quoted error lines, and the cause in one or two sentences.
+5. **Propose a fix**: the files and the change, as a diff, and the local command that reproduces the failure. Then wait.
+6. **On my OK to fix**: apply it, re-run the failing command locally until it passes, then `npm run typecheck && npm test`,
+   and commit locally.
+7. **Push** the fix, then `gh pr checks <number> --watch` until `check` is green.
+   Done when: the check is green, or it is red again (then go back to step 2).
