@@ -1,6 +1,6 @@
 ---
 name: new-kata
-description: Start a new kata on its own branch: README, tests, implementation, local commit.
+description: "Start a new kata on its own branch: README, tests, implementation, local commit."
 argument-hint: <kata-name> [task description]
 disable-model-invocation: true
 ---
