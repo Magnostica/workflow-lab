@@ -28,3 +28,4 @@ Risk rungs: 1 look · 2 local · 3 shared · 4 hard to undo.
   `clean -f`, discarding uncommitted changes
 - Installing or removing packages (`npm install <pkg>`, `npm uninstall`)
 Rung 1–2 (reading, local commits, tests, typecheck) need no approval.
+Exception: `/new-kata` pushes its branch and opens its PR without asking; the user reviews on the PR.
