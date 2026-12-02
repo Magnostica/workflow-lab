@@ -11,22 +11,12 @@ The owner is learning — explain new tools/concepts briefly when they come up.
 - Katas never import from each other.
 - The user starts a new kata with `/new-kata <kata-name>`.
 
-## Commands
-- `npm test`            — run all tests once
-- `npm run test:watch`  — re-run tests on save
-- `npm run typecheck`   — `tsc --noEmit`
-- Run a single kata: `npx vitest run katas/<kata-name>`
-
-Before saying work is done: `npm run typecheck` and `npm test` both pass.
-
 ## Workflow
-- Never commit to `main`. Branch per change: `<type>/<short-description>`
-  (types: `kata`, `docs`, `chore`, `fix`), e.g. `kata/fizzbuzz`.
-- One kata (or one concern) per branch and PR.
-- Changes reach `main` only via pull request. **The user merges — never run `gh pr merge`.**
-- A PR is only ready when CI is green. CI (`.github/workflows/ci.yml`) runs
-  `npm ci`, typecheck and tests; the required check is named `check`.
-  Wait for it with `gh pr checks <number> --watch`; when it's red, use the `ci-failure` skill.
+- One branch and PR per kata or concern, named `<type>/<short-description>`
+  (types: `kata`, `docs`, `chore`, `fix`), e.g. `kata/fizzbuzz`. Never commit to `main`.
+- **The user merges — never run `gh pr merge`.**
+- Work is done when `npm run typecheck` and `npm test` pass.
+  A PR is ready when CI is green: wait with `gh pr checks <number> --watch`.
 - After the user says a PR is merged: verify it, `git switch main`,
   `git pull --ff-only`, `git branch -d <branch>` (never `-D`).
 
