@@ -28,7 +28,7 @@ Follow the kata conventions in `CLAUDE.md`. Each step ends on its **done when**.
    Done when: `npx vitest run katas/<name>`, `npm run typecheck` and `npm test` are all green.
 7. **Commit locally**: `git add katas/<name>`, then `git commit -m "kata: add <name>"`.
    Done when: `git status --porcelain` is empty.
-8. **Push and open the PR.**
+8. **Stop before pushing.** Ask for my OK, then push and open the PR:
    `git push -u origin kata/<name>`, then `gh pr create --base main` with title `kata: add <name>` and a body
    holding the rules, the red → green evidence and the test count.
    Then `gh pr checks <number> --watch`; when it's red, use the `ci-failure` skill.

@@ -23,8 +23,7 @@ The owner is learning — explain new tools/concepts briefly when they come up.
 ## Ask first (explicit OK required)
 Risk rungs: 1 look · 2 local · 3 shared · 4 hard to undo.
 - Every rung 3 command: anything that touches GitHub or is visible to others
-  (`gh pr comment`, `gh issue create`, …). Exception: `git push` of a feature
-  branch and `gh pr create` need no OK; the user reviews on the PR.
+  (`git push`, `gh pr create`, `gh pr comment`, …). No exceptions, skills included.
 - Every rung 4 command: `reset --hard`, `push --force`, `branch -D`, `rebase`,
   `clean -f`, discarding uncommitted changes
 - Installing or removing packages (`npm install <pkg>`, `npm uninstall`)
