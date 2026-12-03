@@ -8,6 +8,7 @@ A kata collection: small, independent exercises, each with its own tests.
 - Named exports only.
 - Katas never import from each other.
 - The user starts a new kata with `/new-kata <kata-name>`.
+- Repo-wide tests (e.g. the kata structure check) live in `tests/`, never in `katas/`.
 
 ## Workflow
 - One branch and PR per kata or concern, named `<type>/<short-description>`
