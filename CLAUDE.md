@@ -1,8 +1,6 @@
 # workflow-lab
 
-A practice repo for learning the Claude Code + GitHub + VS Code workflow.
-It is a **kata collection**: small, independent TypeScript exercises, each with its own tests.
-The owner is learning — explain new tools/concepts briefly when they come up.
+A kata collection: small, independent exercises, each with its own tests.
 
 ## Kata conventions
 - Each kata lives in `katas/<kata-name>/` (kebab-case) with `<kata-name>.ts`,
